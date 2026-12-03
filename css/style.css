@@ -994,6 +994,51 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 }
 .footer-bottom a:hover { color: var(--accent); }
 
+/* ---------- Motion & interaction extras ---------- */
+
+/* gradient text shimmer (headings) */
+h1 .grad-text, h2 .grad-text {
+  background-size: 220% 100%;
+  animation: grad-shift 7s ease-in-out infinite;
+}
+@keyframes grad-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* breathing glow on primary CTA */
+.btn-primary {
+  animation: cta-pulse 3.2s ease-in-out infinite;
+}
+@keyframes cta-pulse {
+  0%, 100% { box-shadow: 0 10px 36px rgba(43, 227, 200, 0.2); }
+  50% { box-shadow: 0 12px 54px rgba(43, 227, 200, 0.42); }
+}
+
+/* cursor-follow glow */
+.cursor-glow {
+  position: fixed;
+  left: 0; top: 0;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(circle, rgba(43, 227, 200, 0.06), rgba(255, 59, 145, 0.03) 45%, transparent 65%);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+/* 3D tilt targets */
+.product-card, .case-card {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 .grad-text, h2 .grad-text { animation: none; }
+  .btn-primary { animation: none; }
+  .cursor-glow { display: none; }
+}
+
 /* ---------- Reveal ---------- */
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }

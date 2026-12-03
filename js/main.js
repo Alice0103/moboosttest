@@ -142,6 +142,86 @@
   }
 
 
+  /* ---- Motion & interaction extras ---- */
+  var mReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* cursor-follow glow */
+  if (!mReduce && !document.querySelector(".cursor-glow")) {
+    var glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    document.body.appendChild(glow);
+    var gx = -999, gy = -999, tx = -999, ty = -999;
+    window.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (gx < 0) { gx = tx; gy = ty; }
+    });
+    (function glowLoop() {
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      glow.style.left = gx + "px";
+      glow.style.top = gy + "px";
+      if (!mReduce) requestAnimationFrame(glowLoop);
+    })();
+  }
+
+  /* hero parallax */
+  var heroInner = document.querySelector(".hero-inner");
+  if (heroInner && !mReduce) {
+    heroInner.style.transition = "transform 0.4s ease-out";
+    window.addEventListener("mousemove", function (e) {
+      var nx = e.clientX / window.innerWidth - 0.5;
+      var ny = e.clientY / window.innerHeight - 0.5;
+      heroInner.style.transform = "translate(" + nx * 10 + "px, " + ny * 8 + "px)";
+    });
+  }
+
+  /* 3D tilt on product & case cards */
+  if (!mReduce) {
+    document.querySelectorAll(".product-card, .case-card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          "perspective(700px) rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  /* KPI numbers count up when scrolled into view */
+  var kpiNums = document.querySelectorAll(".kpi-num");
+  if (kpiNums.length) {
+    var kio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        kio.unobserve(entry.target);
+        var el = entry.target;
+        var txt = el.textContent.trim();
+        var m = txt.match(/^([\d.]+)(.*)$/);
+        if (!m) return;
+        var target = parseFloat(m[1]);
+        var suffix = m[2];
+        var decimals = (m[1].split(".")[1] || "").length;
+        var dur = 1100, start = null;
+        function frame(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          var val = target * eased;
+          el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val)) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+          else el.textContent = txt; /* exact original string */
+        }
+        if (mReduce) { el.textContent = txt; return; }
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.4 });
+    kpiNums.forEach(function (el) { kio.observe(el); });
+  }
+
   /* Case study filter */
   var chips = document.querySelectorAll(".filter-chip");
   if (chips.length) {
