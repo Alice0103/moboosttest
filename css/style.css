@@ -950,9 +950,6 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .case-full { grid-template-columns: 1fr; gap: 24px; }
-  .process-line { display: none; }
-  .step { padding-top: 26px; }
-  .step-node { display: none; }
 }
 
 @media (max-width: 720px) {
