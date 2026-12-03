@@ -935,6 +935,7 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
   border-bottom: 1px solid var(--border);
 }
 .cta-band h2 { margin-bottom: 14px; }
+.cta-band .hero-actions { justify-content: center; }
 .cta-band p { color: var(--muted); margin: 0 auto 30px; max-width: 520px; }
 
 /* ---------- Footer ---------- */
