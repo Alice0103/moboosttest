@@ -613,110 +613,27 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
   100% { transform: translateX(20px); opacity: 0; }
 }
 
-/* ---------- Interactive isometric platform model (RTB Max) ---------- */
+/* ---------- Rhino 3D model scene (RTB Max) ---------- */
 
 .iso-scene {
   position: relative;
-  max-width: 820px;
-  margin: 54px auto 10px;
-  height: 430px;
+  max-width: 920px;
+  margin: 66px auto 24px;
+  height: 560px;
 }
-.iso-base {
-  position: absolute;
-  left: 50%;
-  bottom: 60px;
-  width: 420px;
-  height: 96px;
-  margin-left: -210px;
-}
-.iso-base .body {
+.iso-canvas {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, #1e2a55, #131643 70%);
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-.iso-base .cap {
-  position: absolute;
-  top: -26px;
-  left: 10px;
-  right: 10px;
-  height: 52px;
-  background: linear-gradient(160deg, #2a3a72, #1a2350);
-  transform: skewX(-46deg);
-  border-radius: 8px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.iso-base .edge {
-  position: absolute;
-  right: -16px;
-  top: 0;
-  bottom: 0;
-  width: 16px;
-  background: #0c0f2e;
-  transform: skewY(-46deg);
-  transform-origin: top;
-  border-radius: 0 6px 6px 0;
-}
-
-.iso-pillar {
-  position: absolute;
-  bottom: 96px;
-  width: 66px;
-  cursor: pointer;
-  transition: filter 0.3s ease;
-}
-.iso-pillar .cube {
-  position: relative;
-  transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.3, 1), filter 0.35s ease;
-}
-.iso-pillar .body {
-  position: absolute;
-  inset: 0;
-  border-radius: 8px 8px 6px 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 26px rgba(0, 0, 0, 0.35);
-}
-.iso-pillar .cap {
-  position: absolute;
-  top: -18px;
-  left: 5px;
-  right: 5px;
-  height: 36px;
-  transform: skewX(-46deg);
-  border-radius: 6px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
-}
-.iso-pillar .edge {
-  position: absolute;
-  top: 0;
-  right: -12px;
-  width: 12px;
+  width: 100%;
   height: 100%;
-  transform: skewY(-46deg);
-  transform-origin: top;
-  border-radius: 0 5px 5px 0;
+  display: block;
+  cursor: grab;
 }
-/* pillar colors */
-.iso-pillar.p1 .body { background: linear-gradient(170deg, #2bae9c, #1c7a6e); }
-.iso-pillar.p1 .cap { background: linear-gradient(170deg, #7ce8d6, #2bae9c); }
-.iso-pillar.p1 .edge { background: #14584f; }
-.iso-pillar.p2 .body { background: linear-gradient(170deg, #ff3b91, #c02a6e); }
-.iso-pillar.p2 .cap { background: linear-gradient(170deg, #ff8fbc, #ff3b91); }
-.iso-pillar.p2 .edge { background: #8f1f52; }
-.iso-pillar.p3 .body { background: linear-gradient(170deg, #6e5cff, #4a3bd1); }
-.iso-pillar.p3 .cap { background: linear-gradient(170deg, #a78bfa, #6e5cff); }
-.iso-pillar.p3 .edge { background: #33299c; }
-.iso-pillar.p4 .body { background: linear-gradient(170deg, #4c9fe8, #2c6bb8); }
-.iso-pillar.p4 .cap { background: linear-gradient(170deg, #a3cbf7, #4c9fe8); }
-.iso-pillar.p4 .edge { background: #1f4d85; }
-/* hover: float up + glow */
-.iso-pillar.active .cube { transform: translateY(-16px); filter: brightness(1.18); }
-.iso-pillar:hover .cube { transform: translateY(-16px); filter: brightness(1.18); }
 
 /* capability points around the model */
 .iso-point {
   position: absolute;
-  width: 210px;
+  width: 250px;
   padding: 14px 16px;
   background: var(--glass);
   backdrop-filter: blur(14px);
@@ -751,16 +668,17 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 }
 .iso-point .pt-sub {
   font-size: 0.78rem;
+  line-height: 1.55;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 4px;
 }
-.iso-point.q1 { top: 6px; left: 0; }
+.iso-point.q1 { top: 4px; left: 0; }
 .iso-point.q1::before { right: -30px; top: 46%; height: 60px; transform: rotate(24deg); }
-.iso-point.q2 { top: 6px; right: 0; text-align: right; }
+.iso-point.q2 { top: 4px; right: 0; text-align: right; }
 .iso-point.q2::before { left: -30px; top: 46%; height: 60px; transform: rotate(-24deg); }
-.iso-point.q3 { bottom: 20px; left: 0; }
+.iso-point.q3 { bottom: 16px; left: 0; }
 .iso-point.q3::before { right: -28px; top: 40%; height: 56px; transform: rotate(-24deg); }
-.iso-point.q4 { bottom: 20px; right: 0; text-align: right; }
+.iso-point.q4 { bottom: 16px; right: 0; text-align: right; }
 .iso-point.q4::before { left: -28px; top: 40%; height: 56px; transform: rotate(24deg); }
 .iso-point.active, .iso-point:hover {
   border-color: var(--accent);
@@ -770,7 +688,7 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 .iso-point.active .pt-num, .iso-point:hover .pt-num { text-shadow: 0 0 12px rgba(43, 227, 200, 0.8); }
 
 @media (max-width: 860px) {
-  .iso-scene { transform: scale(0.78); transform-origin: top center; height: 340px; }
+  .iso-scene { height: 420px; }
 }
 
 /* ---------- Case cards ---------- */
