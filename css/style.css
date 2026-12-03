@@ -693,6 +693,35 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 }
 .case-quote-by { margin-top: 10px; font-size: 0.76rem; color: var(--muted2); letter-spacing: 0.06em; }
 
+/* foldable quotes: collapsed by default, expand on hover */
+.case-quote.fold {
+  position: relative;
+  max-height: 84px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: max-height 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.case-quote.fold::after {
+  content: "＋";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: linear-gradient(180deg, transparent, rgba(13, 20, 36, 0.92));
+  transition: opacity 0.3s ease;
+}
+.case-quote.fold:hover, .case-quote.fold.open {
+  max-height: 500px;
+}
+.case-quote.fold:hover::after, .case-quote.fold.open::after {
+  opacity: 0;
+}
+
 /* ---------- KPI list (label + value, no bars) ---------- */
 
 .chart { display: flex; flex-direction: column; gap: 14px; }

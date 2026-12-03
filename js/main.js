@@ -222,6 +222,11 @@
     kpiNums.forEach(function (el) { kio.observe(el); });
   }
 
+  /* Foldable quotes: click toggle (touch fallback) */
+  document.querySelectorAll(".case-quote.fold").forEach(function (q) {
+    q.addEventListener("click", function () { q.classList.toggle("open"); });
+  });
+
   /* Case study filter */
   var chips = document.querySelectorAll(".filter-chip");
   if (chips.length) {
