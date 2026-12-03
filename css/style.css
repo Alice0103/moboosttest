@@ -85,7 +85,7 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 
 .lead { color: var(--muted); font-size: 1.1rem; max-width: 640px; }
 
-.section { padding: 110px 0; }
+.section { padding: 84px 0; }
 .section-alt {
   position: relative;
   overflow: hidden;
@@ -122,24 +122,9 @@ h3 { font-size: 1.14rem; letter-spacing: 0.02em; }
 .section-alt .container { position: relative; z-index: 1; }
 .section-head { position: relative; max-width: 760px; }
 .section-head .lead { margin-top: 14px; }
-.section-head::before {
-  content: attr(data-num);
-  position: absolute;
-  top: -96px;
-  left: -10px;
-  font-family: "Oswald", sans-serif;
-  font-size: 7.5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(240, 243, 242, 0.055);
-  pointer-events: none;
-}
-
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 .center .section-head { margin: 0 auto; }
-.center .section-head::before { left: 50%; transform: translateX(-50%); }
 
 /* ---------- Page role chip (demo annotation) ---------- */
 
