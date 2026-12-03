@@ -141,6 +141,27 @@
     }
   }
 
+
+  /* Isometric model interaction: pillar hover <-> point highlight */
+  var isoPillars = document.querySelectorAll(".iso-pillar");
+  var isoPoints = document.querySelectorAll(".iso-point");
+  function isoSet(cap, on) {
+    isoPillars.forEach(function (el) {
+      if (el.getAttribute("data-cap") === cap) el.classList.toggle("active", on);
+    });
+    isoPoints.forEach(function (el) {
+      if (el.getAttribute("data-cap") === cap) el.classList.toggle("active", on);
+    });
+  }
+  isoPillars.forEach(function (el) {
+    el.addEventListener("mouseenter", function () { isoSet(el.getAttribute("data-cap"), true); });
+    el.addEventListener("mouseleave", function () { isoSet(el.getAttribute("data-cap"), false); });
+  });
+  isoPoints.forEach(function (el) {
+    el.addEventListener("mouseenter", function () { isoSet(el.getAttribute("data-cap"), true); });
+    el.addEventListener("mouseleave", function () { isoSet(el.getAttribute("data-cap"), false); });
+  });
+
   /* Case study filter */
   var chips = document.querySelectorAll(".filter-chip");
   if (chips.length) {
